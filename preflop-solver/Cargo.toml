@@ -1,0 +1,13 @@
+[package]
+name = "preflop-solver"
+version = "0.1.0"
+edition = "2021"
+description = "gto.today 9-max preflop MCCFR solver (postflop approximated by equity realization)"
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+panic = "abort"

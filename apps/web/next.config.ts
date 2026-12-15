@@ -128,7 +128,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
       "img-src 'self' data: blob: https://lh3.googleusercontent.com https://ssl.pstatic.net https://*.kakaocdn.net https://cdn.ananti.kr",
       "font-src 'self' data: https://cdn.jsdelivr.net",
-      "connect-src 'self' https://*.vercel-insights.com https://vitals.vercel-insights.com https://vercel.live wss://ws-us3.pusher.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io",
+      "connect-src 'self' https://*.vercel-insights.com https://vitals.vercel-insights.com https://vercel.live wss://ws-us3.pusher.com https://*.ingest.sentry.io https://*.ingest.us.sentry.io https://soilsriymyvfglys.public.blob.vercel-storage.com",
       "frame-src 'self' https://vercel.live",
       "frame-ancestors 'none'",
       "form-action 'self' https://accounts.google.com https://nid.naver.com https://kauth.kakao.com",

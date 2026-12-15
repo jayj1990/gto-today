@@ -29,6 +29,9 @@ export default function ChartsPage() {
           <Link href="/live/play" className="underline-offset-4 hover:underline">
             GTO 스터디로 →
           </Link>
+          <Link href="/charts/tree" className="ml-4 underline-offset-4 hover:underline">
+            액션 따라 레인지 보기 →
+          </Link>
         </p>
       </main>
     </>

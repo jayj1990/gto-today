@@ -67,3 +67,9 @@ apps/web/public/workbox-*.js
 apps/web/public/workbox-*.js.map
 
 .vercel
+
+# 프리플랍 트리 데이터(870MB) — Vercel Blob 에서 서빙, git 에 올리지 않는다
+apps/web/public/data/pftree/
+preflop-solver/target/
+preflop-solver/target-tools/
+preflop-solver/out/

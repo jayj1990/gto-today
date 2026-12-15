@@ -1,0 +1,9 @@
+{
+  "name": "preflop-solver-tools",
+  "private": true,
+  "type": "module",
+  "description": "솔버 결과를 Vercel Blob 으로 올리는 스크립트용 의존성(pnpm 워크스페이스 밖)",
+  "dependencies": {
+    "@vercel/blob": "^1.0.0"
+  }
+}
