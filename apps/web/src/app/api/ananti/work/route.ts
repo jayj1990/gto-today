@@ -6,6 +6,8 @@ import { isOpen, kstNow, ymd, parseYmd } from '@/lib/ananti-catalog';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
+const ANANTI_PAUSED = true;
+
 // 러너 전용. 호출 시:
 //  1) 지난 날짜 WAITING → EXPIRED 정리
 //  2) 스윕 켜져 있고 오늘이 월요일이면, 오늘 10:00에 열리는 주(오늘+28 ~ +34)
@@ -14,6 +16,18 @@ export const dynamic = 'force-dynamic';
 //  4) CANCEL_REQUESTED(예약 완료 건 취소 접수) 목록도 함께 반환.
 export async function GET(req: Request) {
   if (!checkRunner(req)) return NextResponse.json({ error: 'unauthorized' }, { status: 401 });
+  // 일시 중지(2026-12, Jay): 러너가 주기적으로 부를 때마다 Neon 이 깨어나 무료 한도를 다 썼다.
+  // DB 를 건드리지 않고 빈 작업 목록만 돌려준다. 다시 켜려면 ANANTI_PAUSED 를 false 로.
+  if (ANANTI_PAUSED) {
+    return NextResponse.json({
+      config: null,
+      due: [],
+      cancelJobs: [],
+      waitingCount: 0,
+      paused: true,
+    });
+  }
+
   const url = new URL(req.url);
   const force = url.searchParams.get('force') === '1';
 

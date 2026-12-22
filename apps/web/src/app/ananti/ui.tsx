@@ -147,10 +147,10 @@ function Keeper({ onLogout }: { onLogout: () => void }) {
 
   useEffect(() => {
     load();
-    const t = setInterval(load, 60_000);
+    // 60초 자동 새로고침은 껐다 — 탭을 열어 두기만 해도 Neon 이 잠들지 못해 월 100 CU-hour 를
+    // 다 썼다(2026-12). 목록은 처음 열 때와 직접 조작한 뒤에만 다시 읽는다.
     const tick = setInterval(() => setNow(Date.now()), 15_000);
     return () => {
-      clearInterval(t);
       clearInterval(tick);
     };
   }, [load]);
